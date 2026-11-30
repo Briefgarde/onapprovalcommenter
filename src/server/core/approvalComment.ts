@@ -28,7 +28,9 @@ export type FlairRule = {
   comment: string;
 };
 
-const HEADER = /^\s*\[([^\]]+)\]\s*$/;
+// Everything between the line's first `[` and last `]`, so flairs that contain
+// brackets themselves (e.g. "[18+] AI-generated") work inside a header.
+const HEADER = /^\s*\[(.+)\]\s*$/;
 
 /**
  * Parses the "Comment rules" setting. Format:

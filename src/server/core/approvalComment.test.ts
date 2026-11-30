@@ -80,6 +80,13 @@ test('parseFlairRules / pickComment behave like if / elif / else', () => {
     { flairs: ['a'], comment: '[link](https://x.y)' },
   ]);
   expect(parseFlairRules(undefined)).toEqual([]);
+
+  // Flairs that themselves contain brackets.
+  const bracketed = parseFlairRules('[AI-generated, [18+] AI-generated]\nai comment');
+  expect(bracketed[0]?.flairs).toEqual(['ai-generated', '[18+] ai-generated']);
+  expect(pickComment(bracketed, '[18+] AI-generated')).toBe('ai comment');
+  expect(pickComment(bracketed, 'AI-generated')).toBe('ai comment');
+  expect(pickComment(parseFlairRules('[[18+] AI-generated]\nx'), '[18+] AI-generated')).toBe('x');
 });
 
 test('renderComment replaces every placeholder occurrence', () => {
