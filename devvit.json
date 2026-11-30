@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "onapprovalcommenter",
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+  "permissions": {
+    "redis": true,
+    "reddit": {
+      "enable": true
+    }
+  },
+  "triggers": {
+    "onAutomoderatorFilterPost": "/internal/triggers/on-automod-filter-post",
+    "onModAction": "/internal/triggers/on-mod-action"
+  },
+  "settings": {
+    "subreddit": {
+      "commentRules": {
+        "type": "paragraph",
+        "label": "Comment rules (per flair)",
+        "helpText": "Put a flair name in brackets on its own line, e.g. [Question] or [Question, Help], followed by the comment for that flair (Markdown, multiple lines OK). Rules are checked top to bottom and the first match wins. A final [*] block covers every other flair; leave it out to skip them. Placeholders: {author}, {flair}, {link}.",
+        "defaultValue": "[*]\nHi u/{author}, your post has been reviewed and approved by the moderators."
+      },
+      "sticky": {
+        "type": "boolean",
+        "label": "Distinguish and sticky the comment",
+        "defaultValue": true
+      }
+    }
+  },
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build"
+  },
+  "dev": {
+    "subreddit": "onapprovalcommen_dev2"
+  }
+}
